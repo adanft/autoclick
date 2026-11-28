@@ -287,8 +287,7 @@ pub fn scan_all_scored(
 
 /// Loads an image as a non-empty grayscale OpenCV matrix.
 pub(crate) fn load_grayscale_mat(path: &Path) -> Result<Mat> {
-    let path = path.to_string_lossy();
-    let mat = imgcodecs::imread(&path, imgcodecs::IMREAD_GRAYSCALE)
+    let mat = imgcodecs::imread(path, imgcodecs::IMREAD_GRAYSCALE)
         .context("OpenCV could not load image from disk")?;
 
     if mat.empty() {
@@ -302,7 +301,7 @@ pub(crate) fn load_grayscale_mat(path: &Path) -> Result<Mat> {
 /// color statistics of its BGR pixels for the check after a match.
 pub(crate) fn load_template(path: &Path) -> Result<(Mat, ColorStats)> {
     let gray = load_grayscale_mat(path)?;
-    let color = imgcodecs::imread(&path.to_string_lossy(), imgcodecs::IMREAD_COLOR)
+    let color = imgcodecs::imread(path, imgcodecs::IMREAD_COLOR)
         .context("OpenCV could not load image from disk in color")?;
     if color.empty() {
         bail!("OpenCV returned an empty color image");
